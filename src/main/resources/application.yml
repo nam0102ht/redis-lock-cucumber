@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: redis-lock-demo
+  data:
+    redis:
+      host: ${redis.host:localhost}
+      port: ${redis.tcp.6379:6379}
