@@ -1,5 +1,6 @@
 plugins {
     id 'java'
+    id 'pmd'
     id 'org.springframework.boot' version '4.0.5'
     id 'io.spring.dependency-management' version '1.1.7'
     id 'com.avast.gradle.docker-compose' version '0.17.21'
@@ -20,6 +21,15 @@ repositories {
 
 ext {
     cucumberVersion = '7.30.0'
+}
+
+pmd {
+    toolVersion = '7.18.0'
+    consoleOutput = true
+    ruleSets = [
+            'category/java/bestpractices.xml',
+            'category/java/errorprone.xml'
+    ]
 }
 
 dependencies {
@@ -67,3 +77,10 @@ dockerCompose {
 
 dockerCompose.isRequiredBy(tasks.named('blackboxTest'))
 check.dependsOn tasks.named('blackboxTest')
+
+bootBuildImage {
+    imageName = "${System.getenv('IMAGE_NAME') ?: 'redis-lock'}:${System.getenv('IMAGE_TAG') ?: project.version}"
+    environment = [
+            'BP_JVM_VERSION': '21'
+    ]
+}
