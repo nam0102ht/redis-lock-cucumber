@@ -77,10 +77,3 @@ dockerCompose {
 
 dockerCompose.isRequiredBy(tasks.named('blackboxTest'))
 check.dependsOn tasks.named('blackboxTest')
-
-bootBuildImage {
-    imageName = "${System.getenv('IMAGE_NAME') ?: 'redis-lock'}:${System.getenv('IMAGE_TAG') ?: project.version}"
-    environment = [
-            'BP_JVM_VERSION': '21'
-    ]
-}

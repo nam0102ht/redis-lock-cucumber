@@ -3,9 +3,10 @@ name: CI
 on:
   push:
     branches:
-      - main
-      - master
+      - develop
   pull_request:
+    branches:
+      - develop
 
 permissions:
   contents: read
@@ -38,10 +39,17 @@ jobs:
       - name: Run PMD
         run: ./gradlew pmdMain pmdTest --no-daemon
 
+      - name: Build application jar
+        run: ./gradlew bootJar --no-daemon
+
       - name: Build Docker image
-        run: ./gradlew bootBuildImage --no-daemon
+        run: docker build --build-arg JAR_FILE="build/libs/*.jar" --tag "redis-lock:${IMAGE_TAG}" .
         env:
-          IMAGE_NAME: redis-lock
+          IMAGE_TAG: ${{ github.sha }}
+
+      - name: Inspect Docker image
+        run: docker image inspect "redis-lock:${IMAGE_TAG}"
+        env:
           IMAGE_TAG: ${{ github.sha }}
 
       - name: Upload test reports

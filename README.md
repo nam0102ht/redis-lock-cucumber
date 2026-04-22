@@ -31,6 +31,19 @@ Docker must be running before the test task starts.
 
 This runs both unit tests and black-box tests.
 
+## Run PMD
+
+```bash
+./gradlew pmdMain pmdTest
+```
+
+## Build the Docker image
+
+```bash
+./gradlew bootJar
+docker build --build-arg JAR_FILE="build/libs/*.jar" --tag redis-lock:local .
+```
+
 ## Run Redis manually
 
 ```bash
